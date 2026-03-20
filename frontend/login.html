@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WebPulse — Log in or Sign up</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <style>
+    .auth-container { max-width: 400px; margin: 80px auto; padding: 0 24px; }
+    .auth-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+    }
+    .auth-card h1 { font-size: 24px; margin-bottom: 8px; text-align: center; }
+    .auth-card p { color: var(--text-dim); font-size: 14px; text-align: center; margin-bottom: 24px; }
+
+    .auth-tabs { display: flex; margin-bottom: 24px; border-radius: 8px; overflow: hidden; border: 1px solid var(--border); }
+    .auth-tab {
+      flex: 1; padding: 10px; text-align: center; cursor: pointer;
+      background: var(--bg-input); color: var(--text-dim); border: none; font-size: 14px; font-weight: 600;
+    }
+    .auth-tab.active { background: var(--accent); color: white; }
+
+    .form-group { margin-bottom: 16px; }
+    .form-group label { display: block; font-size: 13px; color: var(--text-dim); margin-bottom: 6px; }
+    .form-group input {
+      width: 100%; padding: 12px 14px; background: var(--bg-input);
+      border: 1px solid var(--border); border-radius: 8px;
+      color: var(--text); font-size: 15px; outline: none;
+    }
+    .form-group input:focus { border-color: var(--accent); }
+
+    .auth-btn {
+      width: 100%; padding: 12px; background: var(--accent); color: white;
+      border: none; border-radius: 8px; font-size: 16px; font-weight: 600;
+      cursor: pointer; margin-top: 8px;
+    }
+    .auth-btn:hover { background: var(--accent-light); }
+    .auth-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .auth-error { color: var(--red); font-size: 13px; margin-top: 12px; text-align: center; }
+    .auth-success { color: var(--green); font-size: 13px; margin-top: 12px; text-align: center; }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <a href="/" class="nav-logo"><span class="logo-icon">&#9889;</span> WebPulse</a>
+    <div class="nav-actions">
+      <a href="/" class="nav-link">Scan</a>
+      <a href="/pricing.html" class="nav-link">Pricing</a>
+    </div>
+  </nav>
+
+  <main>
+    <div class="auth-container">
+      <div class="auth-card">
+        <h1 id="auth-title">Welcome to WebPulse</h1>
+        <p id="auth-subtitle">Sign up to track your scans and unlock Pro features.</p>
+
+        <div class="auth-tabs">
+          <button class="auth-tab active" id="tab-signup" onclick="switchTab('signup')">Sign Up</button>
+          <button class="auth-tab" id="tab-login" onclick="switchTab('login')">Log In</button>
+        </div>
+
+        <form id="auth-form" onsubmit="handleSubmit(event)">
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" placeholder="you@example.com" required>
+          </div>
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" placeholder="At least 6 characters" required minlength="6">
+          </div>
+          <button type="submit" class="auth-btn" id="submit-btn">Create Account</button>
+        </form>
+
+        <p id="auth-msg" class="auth-error" hidden></p>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    let mode = 'signup';
+
+    function switchTab(tab) {
+      mode = tab;
+      document.getElementById('tab-signup').classList.toggle('active', tab === 'signup');
+      document.getElementById('tab-login').classList.toggle('active', tab === 'login');
+      document.getElementById('submit-btn').textContent = tab === 'signup' ? 'Create Account' : 'Log In';
+      document.getElementById('auth-title').textContent = tab === 'signup' ? 'Welcome to WebPulse' : 'Welcome back';
+      document.getElementById('auth-subtitle').textContent = tab === 'signup'
+        ? 'Sign up to track your scans and unlock Pro features.'
+        : 'Log in to your account.';
+      document.getElementById('auth-msg').hidden = true;
+    }
+
+    async function handleSubmit(e) {
+      e.preventDefault();
+      const email = document.getElementById('email').value;
+      const password = document.getElementById('password').value;
+      const btn = document.getElementById('submit-btn');
+      const msg = document.getElementById('auth-msg');
+
+      btn.disabled = true;
+      msg.hidden = true;
+
+      try {
+        const endpoint = mode === 'signup' ? '/api/auth/register' : '/api/auth/login';
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password }),
+        });
+        const data = await res.json();
+
+        if (!res.ok) {
+          msg.textContent = data.error || 'Something went wrong.';
+          msg.className = 'auth-error';
+          msg.hidden = false;
+          return;
+        }
+
+        // Save token
+        localStorage.setItem('wp_token', data.token);
+        localStorage.setItem('wp_user', JSON.stringify(data.user));
+
+        // Redirect
+        const params = new URLSearchParams(window.location.search);
+        const plan = params.get('plan');
+        if (plan) {
+          window.location.href = '/pricing.html';
+        } else {
+          window.location.href = '/dashboard.html';
+        }
+      } catch {
+        msg.textContent = 'Network error. Please try again.';
+        msg.className = 'auth-error';
+        msg.hidden = false;
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    // If already logged in, redirect
+    if (localStorage.getItem('wp_token')) {
+      window.location.href = '/dashboard.html';
+    }
+
+    // Check if coming from pricing with a plan
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('plan')) {
+      document.getElementById('auth-subtitle').textContent =
+        'Create an account to upgrade to ' + params.get('plan').charAt(0).toUpperCase() + params.get('plan').slice(1) + '.';
+    }
+  </script>
+</body>
+</html>

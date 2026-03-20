@@ -1,0 +1,18 @@
+{
+  "name": "webpulse",
+  "version": "1.0.0",
+  "description": "Website health check tool",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:migrate": "wrangler d1 execute webpulse --local --file=src/db/schema.sql"
+  },
+  "dependencies": {
+    "hono": "^4.12.8"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20260317.1",
+    "typescript": "^5.9.3",
+    "wrangler": "^4.74.0"
+  }
+}

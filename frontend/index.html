@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WebPulse — Free Website Health Scanner | Performance, SEO, Security & Accessibility</title>
+  <meta name="description" content="Scan any website in seconds. Get actionable scores for Performance, SEO, Security, and Accessibility — all in one report. Free, no login required.">
+  <meta name="keywords" content="website scanner, site audit, SEO checker, performance test, security scan, accessibility checker, website health">
+  <link rel="canonical" href="https://webpulse-api.linkpeek.workers.dev/">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="WebPulse — Free Website Health Scanner">
+  <meta property="og:description" content="One scan. Four dimensions. 30+ checks. Get a complete website health report in seconds — free, no login required.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://webpulse-api.linkpeek.workers.dev/">
+  <meta property="og:site_name" content="WebPulse">
+  <meta property="og:locale" content="en_US">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="WebPulse — Free Website Health Scanner">
+  <meta name="twitter:description" content="One scan. Four dimensions. 30+ checks. Performance, SEO, Security, Accessibility — all in one report.">
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "WebPulse",
+    "url": "https://webpulse-api.linkpeek.workers.dev/",
+    "description": "Free website health scanner that checks Performance, SEO, Security, and Accessibility in one scan.",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Any",
+    "offers": [
+      {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "description": "Free plan — 5 scans per month"
+      },
+      {
+        "@type": "Offer",
+        "price": "9",
+        "priceCurrency": "USD",
+        "description": "Pro plan — 50 scans per month with PDF export"
+      }
+    ],
+    "featureList": [
+      "Performance analysis",
+      "SEO audit",
+      "Security scanning",
+      "Accessibility checking",
+      "Actionable recommendations",
+      "Shareable reports"
+    ]
+  }
+  </script>
+
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <nav class="nav">
+    <a href="/" class="nav-logo">
+      <span class="logo-icon">&#9889;</span> WebPulse
+    </a>
+    <div class="nav-actions">
+      <a href="/pricing.html" class="nav-link">Pricing</a>
+      <a href="/login.html" class="nav-link" id="nav-auth">Log in</a>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero">
+      <h1>Find what's broken before<br>your visitors do.</h1>
+      <p class="hero-sub">One scan. Four dimensions. 30+ checks. Performance, SEO, Security, and Accessibility — scored and explained in seconds.</p>
+
+      <form id="scan-form" class="scan-form">
+        <div class="input-group">
+          <input
+            type="text"
+            id="url-input"
+            placeholder="https://example.com"
+            autocomplete="url"
+            required
+          >
+          <button type="submit" id="scan-btn">
+            <span class="btn-text">Get Free Report</span>
+            <span class="btn-loading" hidden>Scanning...</span>
+          </button>
+        </div>
+        <p id="error-msg" class="error-msg" hidden></p>
+      </form>
+
+      <p class="hero-note">No signup needed. Results in under 10 seconds.</p>
+
+      <div class="badges">
+        <span class="badge">Performance</span>
+        <span class="badge">SEO</span>
+        <span class="badge">Security</span>
+        <span class="badge">Accessibility</span>
+      </div>
+    </section>
+
+    <!-- Features: One Scan, Four Dimensions -->
+    <section class="features">
+      <h2>One scan. Four dimensions.</h2>
+      <p class="features-sub">Most tools check one thing. WebPulse checks everything — so you don't have to juggle four different dashboards.</p>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">&#9889;</div>
+          <h3>Performance</h3>
+          <p>Page load speed, resource sizes, render-blocking scripts, and Core Web Vitals indicators. Know exactly what's slowing you down.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">&#128269;</div>
+          <h3>SEO</h3>
+          <p>Meta tags, heading structure, image alt text, robots directives, and canonical URLs. Fix issues before search engines penalize you.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">&#128274;</div>
+          <h3>Security</h3>
+          <p>HTTPS configuration, security headers (CSP, HSTS, X-Frame), mixed content, and exposed server info. Harden your site in minutes.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">&#9855;</div>
+          <h3>Accessibility</h3>
+          <p>Color contrast, ARIA attributes, form labels, alt text coverage, and heading hierarchy. Make your site usable for everyone.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="how-it-works">
+      <h2>How it works</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <h3>Enter URL</h3>
+          <p>Paste any website address</p>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <h3>We analyze</h3>
+          <p>4 dimensions, 30+ checks</p>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <h3>Get insights</h3>
+          <p>Actionable recommendations</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="cta-banner">
+      <h2>Ready to diagnose your website?</h2>
+      <p>Free for up to 5 scans per month. Upgrade for unlimited scans, PDF exports, and scheduled monitoring.</p>
+      <div class="cta-buttons">
+        <a href="#scan-form" class="btn-primary" onclick="document.getElementById('url-input').focus(); return false;">Start Free Scan</a>
+        <a href="/pricing.html" class="btn-secondary">View Plans</a>
+      </div>
+    </section>
+
+    <section class="recent-scans">
+      <h2>Recent Scans</h2>
+      <div id="recent-list" class="recent-list">
+        <p class="recent-empty">No scans yet. Be the first!</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2026 WebPulse. Free website health scanner.</p>
+  </footer>
+
+  <script src="/js/scan.js"></script>
+</body>
+</html>

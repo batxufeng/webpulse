@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WebPulse Report</title>
+  <meta name="description" content="Website health report by WebPulse">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <nav class="nav">
+    <a href="/" class="nav-logo">
+      <span class="logo-icon">&#9889;</span> WebPulse
+    </a>
+    <div class="nav-actions">
+      <a href="/" class="nav-link">Scan Another</a>
+      <a href="/pricing.html" class="nav-link">Pricing</a>
+      <a href="/login.html" class="nav-link" id="nav-auth">Log in</a>
+      <button id="share-btn" class="btn-share">Share</button>
+    </div>
+  </nav>
+
+  <main>
+    <div id="report-loading" class="report-loading">
+      <div class="spinner"></div>
+      <p>Loading report...</p>
+    </div>
+
+    <div id="report-error" class="report-error" hidden>
+      <h2>Report not found</h2>
+      <p>This report may have expired or the URL is incorrect.</p>
+      <a href="/" class="btn-primary">Scan a site</a>
+    </div>
+
+    <div id="report-content" hidden>
+      <section class="report-header">
+        <p class="report-url" id="report-url"></p>
+        <p class="report-date" id="report-date"></p>
+
+        <div class="score-hero">
+          <div class="score-circle" id="overall-circle">
+            <span class="score-number" id="overall-score"></span>
+            <span class="score-grade" id="overall-grade"></span>
+          </div>
+          <p class="score-message" id="overall-message"></p>
+        </div>
+
+        <div class="score-cards">
+          <div class="score-card" id="card-performance">
+            <span class="card-score"></span>
+            <span class="card-label">Performance</span>
+          </div>
+          <div class="score-card" id="card-seo">
+            <span class="card-score"></span>
+            <span class="card-label">SEO</span>
+          </div>
+          <div class="score-card" id="card-security">
+            <span class="card-score"></span>
+            <span class="card-label">Security</span>
+          </div>
+          <div class="score-card" id="card-accessibility">
+            <span class="card-score"></span>
+            <span class="card-label">Accessibility</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="details-performance" class="detail-section"></section>
+      <section id="details-seo" class="detail-section"></section>
+      <section id="details-security" class="detail-section"></section>
+      <section id="details-accessibility" class="detail-section"></section>
+
+      <section class="report-footer">
+        <a href="/" class="btn-primary">Scan Another Site</a>
+        <p class="powered-by">Powered by <a href="/">WebPulse</a> — Free website health scanner</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2026 WebPulse. Free, open, no login required.</p>
+  </footer>
+
+  <script src="/js/report.js"></script>
+</body>
+</html>

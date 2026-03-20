@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WebPulse Pricing — Plans for every need</title>
+  <meta name="description" content="WebPulse pricing. Free plan with 5 scans/month. Pro from $9/mo for unlimited scans and PDF export.">
+  <link rel="stylesheet" href="/css/style.css">
+  <style>
+    .pricing-hero { text-align: center; padding: 60px 24px 40px; max-width: 900px; margin: 0 auto; }
+    .pricing-hero h1 { font-size: 36px; font-weight: 800; margin-bottom: 12px; }
+    .pricing-hero p { color: var(--text-dim); font-size: 18px; }
+
+    .plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; max-width: 960px; margin: 0 auto; padding: 0 24px 60px; }
+
+    .plan-card {
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 32px 24px;
+      text-align: center;
+      position: relative;
+      transition: border-color 0.2s;
+    }
+    .plan-card:hover { border-color: var(--accent); }
+    .plan-card.featured { border-color: var(--accent); }
+    .plan-card.featured::before {
+      content: 'MOST POPULAR';
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--accent);
+      color: white;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 10px;
+    }
+
+    .plan-name { font-size: 20px; font-weight: 700; margin-bottom: 8px; }
+    .plan-price { font-size: 44px; font-weight: 800; margin-bottom: 4px; }
+    .plan-price span { font-size: 16px; font-weight: 400; color: var(--text-dim); }
+    .plan-period { color: var(--text-dim); font-size: 13px; margin-bottom: 20px; }
+
+    .plan-features { list-style: none; text-align: left; margin-bottom: 24px; }
+    .plan-features li { padding: 6px 0; font-size: 14px; color: var(--text-dim); }
+    .plan-features li::before { content: '\2713 '; color: var(--green); font-weight: bold; margin-right: 6px; }
+    .plan-features li.locked::before { content: '\2717 '; color: var(--text-dim); }
+
+    .plan-btn {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      border: none;
+    }
+    .plan-btn.free { background: var(--bg-input); color: var(--text); border: 1px solid var(--border); }
+    .plan-btn.paid { background: var(--accent); color: white; }
+    .plan-btn.paid:hover { background: var(--accent-light); text-decoration: none; }
+
+    .faq { max-width: 640px; margin: 0 auto; padding: 40px 24px 60px; }
+    .faq h2 { text-align: center; margin-bottom: 24px; }
+    .faq-item { margin-bottom: 20px; }
+    .faq-q { font-weight: 700; margin-bottom: 4px; }
+    .faq-a { color: var(--text-dim); font-size: 14px; }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <a href="/" class="nav-logo"><span class="logo-icon">&#9889;</span> WebPulse</a>
+    <div class="nav-actions">
+      <a href="/" class="nav-link">Scan</a>
+      <a href="/login.html" class="nav-link" id="nav-auth">Log in</a>
+    </div>
+  </nav>
+
+  <main>
+    <section class="pricing-hero">
+      <h1>Simple, transparent pricing</h1>
+      <p>Start free. Upgrade when you need more.</p>
+    </section>
+
+    <section class="plans">
+      <div class="plan-card">
+        <div class="plan-name">Free</div>
+        <div class="plan-price">$0</div>
+        <div class="plan-period">forever</div>
+        <ul class="plan-features">
+          <li>5 scans per month</li>
+          <li>Full 4-dimension report</li>
+          <li>Shareable report URL</li>
+          <li>Reports kept 7 days</li>
+          <li class="locked">No PDF export</li>
+          <li class="locked">No scan history</li>
+        </ul>
+        <a href="/" class="plan-btn free">Start Scanning</a>
+      </div>
+
+      <div class="plan-card featured">
+        <div class="plan-name">Pro</div>
+        <div class="plan-price">$9<span>/mo</span></div>
+        <div class="plan-period">billed monthly</div>
+        <ul class="plan-features">
+          <li>50 scans per month</li>
+          <li>Full 4-dimension report</li>
+          <li>PDF report export</li>
+          <li>Scan history forever</li>
+          <li>Before/after comparison</li>
+          <li>No WebPulse watermark</li>
+        </ul>
+        <button class="plan-btn paid" onclick="selectPlan('pro')">Upgrade to Pro</button>
+      </div>
+
+      <div class="plan-card">
+        <div class="plan-name">Business</div>
+        <div class="plan-price">$29<span>/mo</span></div>
+        <div class="plan-period">billed monthly</div>
+        <ul class="plan-features">
+          <li>Unlimited scans</li>
+          <li>Everything in Pro</li>
+          <li>Monitoring & alerts</li>
+          <li>Batch scanning</li>
+          <li>API access</li>
+          <li>Priority support</li>
+        </ul>
+        <button class="plan-btn paid" onclick="selectPlan('business')">Go Business</button>
+      </div>
+
+      <div class="plan-card">
+        <div class="plan-name">Agency</div>
+        <div class="plan-price">$79<span>/mo</span></div>
+        <div class="plan-period">billed monthly</div>
+        <ul class="plan-features">
+          <li>Everything in Business</li>
+          <li>White-label PDF reports</li>
+          <li>Custom branding</li>
+          <li>50 projects</li>
+          <li>Team members</li>
+          <li>Dedicated support</li>
+        </ul>
+        <button class="plan-btn paid" onclick="selectPlan('agency')">Go Agency</button>
+      </div>
+    </section>
+
+    <section class="faq">
+      <h2>FAQ</h2>
+      <div class="faq-item">
+        <div class="faq-q">Can I try before I buy?</div>
+        <div class="faq-a">Yes! The Free plan gives you 5 scans/month with full reports. No credit card needed.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Can I cancel anytime?</div>
+        <div class="faq-a">Absolutely. Cancel anytime, no questions asked. You keep access until the end of your billing period.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">What payment methods do you accept?</div>
+        <div class="faq-a">We accept all major credit cards via Stripe. Secure and encrypted.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">What's the difference vs Lighthouse or GTmetrix?</div>
+        <div class="faq-a">WebPulse checks 4 dimensions in one scan (Performance, SEO, Security, Accessibility). Others focus on just one. We give you the complete picture in 3 seconds.</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2026 WebPulse. Free, open, no login required.</p>
+  </footer>
+
+  <script>
+    function selectPlan(plan) {
+      const token = localStorage.getItem('wp_token');
+      if (!token) {
+        window.location.href = '/login.html?plan=' + plan;
+        return;
+      }
+      // Redirect to Stripe checkout
+      fetch('/api/stripe/checkout', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+        body: JSON.stringify({ plan }),
+      }).then(r => r.json()).then(data => {
+        if (data.checkout_url) {
+          window.location.href = data.checkout_url;
+        } else {
+          alert(data.message || 'Payment setup coming soon. Contact us to upgrade.');
+        }
+      });
+    }
+
+    // Update nav if logged in
+    const token = localStorage.getItem('wp_token');
+    if (token) {
+      document.getElementById('nav-auth').textContent = 'Dashboard';
+      document.getElementById('nav-auth').href = '/dashboard.html';
+    }
+  </script>
+</body>
+</html>

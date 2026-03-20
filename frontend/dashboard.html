@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WebPulse — Dashboard</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <style>
+    .dash-container { max-width: 800px; margin: 0 auto; padding: 40px 24px; }
+
+    .dash-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px; }
+    .dash-header h1 { font-size: 24px; }
+
+    .usage-bar {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin-bottom: 32px;
+    }
+    .usage-info { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 14px; }
+    .usage-label { color: var(--text-dim); }
+    .usage-track { background: var(--bg-input); border-radius: 4px; height: 8px; overflow: hidden; }
+    .usage-fill { background: var(--accent); height: 100%; border-radius: 4px; transition: width 0.3s; }
+    .usage-fill.warn { background: var(--orange); }
+    .usage-fill.full { background: var(--red); }
+    .upgrade-hint { margin-top: 12px; font-size: 13px; color: var(--text-dim); }
+    .upgrade-hint a { color: var(--accent-light); }
+
+    .plan-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .plan-badge.free { background: var(--bg-input); color: var(--text-dim); }
+    .plan-badge.pro { background: var(--accent); color: white; }
+    .plan-badge.business { background: var(--green); color: white; }
+    .plan-badge.agency { background: var(--orange); color: white; }
+
+    .history-section h2 { font-size: 20px; margin-bottom: 16px; }
+    .history-empty { color: var(--text-dim); text-align: center; padding: 40px; }
+
+    .history-table { width: 100%; border-collapse: collapse; }
+    .history-table th { text-align: left; padding: 10px 12px; color: var(--text-dim); font-size: 12px; text-transform: uppercase; border-bottom: 1px solid var(--border); }
+    .history-table td { padding: 12px; border-bottom: 1px solid var(--border); font-size: 14px; }
+    .history-table tr:hover { background: var(--bg-card); }
+    .history-url { max-width: 300px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .score-pill { font-weight: 700; }
+
+    .logout-btn {
+      padding: 8px 16px;
+      background: var(--bg-input);
+      color: var(--text-dim);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <a href="/" class="nav-logo"><span class="logo-icon">&#9889;</span> WebPulse</a>
+    <div class="nav-actions">
+      <a href="/" class="nav-link">Scan</a>
+      <a href="/pricing.html" class="nav-link">Pricing</a>
+      <button class="logout-btn" onclick="logout()">Log out</button>
+    </div>
+  </nav>
+
+  <main>
+    <div class="dash-container">
+      <div class="dash-header">
+        <div>
+          <h1>Dashboard</h1>
+          <p style="color:var(--text-dim);font-size:14px" id="user-email"></p>
+        </div>
+        <span class="plan-badge free" id="plan-badge">FREE</span>
+      </div>
+
+      <div class="usage-bar">
+        <div class="usage-info">
+          <span class="usage-label">Monthly scans</span>
+          <span id="usage-text">0 / 5 used</span>
+        </div>
+        <div class="usage-track">
+          <div class="usage-fill" id="usage-fill" style="width:0%"></div>
+        </div>
+        <div class="upgrade-hint" id="upgrade-hint" hidden>
+          Running low on scans? <a href="/pricing.html">Upgrade to Pro</a> for 50 scans/month.
+        </div>
+      </div>
+
+      <section class="history-section">
+        <h2>Scan History</h2>
+        <div id="history-content">
+          <p class="history-empty">Loading...</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2026 WebPulse.</p>
+  </footer>
+
+  <script>
+    const token = localStorage.getItem('wp_token');
+    if (!token) { window.location.href = '/login.html'; }
+
+    function scoreColor(s) { return s >= 90 ? '#22c55e' : s >= 70 ? '#84cc16' : s >= 50 ? '#f59e0b' : '#ef4444'; }
+
+    async function loadDashboard() {
+      try {
+        // Load user info
+        const meRes = await fetch('/api/auth/me', { headers: { 'Authorization': 'Bearer ' + token } });
+        if (!meRes.ok) { localStorage.removeItem('wp_token'); window.location.href = '/login.html'; return; }
+        const meData = await meRes.json();
+
+        document.getElementById('user-email').textContent = meData.user.email;
+        const badge = document.getElementById('plan-badge');
+        badge.textContent = meData.user.plan.toUpperCase();
+        badge.className = 'plan-badge ' + meData.user.plan;
+
+        // Usage
+        const used = meData.usage.scans_used;
+        const limit = meData.usage.scans_limit;
+        const pct = Math.min(100, Math.round((used / limit) * 100));
+        document.getElementById('usage-text').textContent = used + ' / ' + limit + ' used';
+        const fill = document.getElementById('usage-fill');
+        fill.style.width = pct + '%';
+        if (pct >= 100) fill.classList.add('full');
+        else if (pct >= 80) fill.classList.add('warn');
+
+        if (meData.user.plan === 'free' && pct >= 60) {
+          document.getElementById('upgrade-hint').hidden = false;
+        }
+
+        // Load history
+        const histRes = await fetch('/api/history/', { headers: { 'Authorization': 'Bearer ' + token } });
+        const histData = await histRes.json();
+
+        if (!histData.scans || histData.scans.length === 0) {
+          document.getElementById('history-content').innerHTML =
+            '<p class="history-empty">No scans yet. <a href="/">Run your first scan</a></p>';
+          return;
+        }
+
+        let html = '<table class="history-table"><thead><tr><th>URL</th><th>Score</th><th>Perf</th><th>SEO</th><th>Sec</th><th>A11y</th><th>Date</th></tr></thead><tbody>';
+        histData.scans.forEach(function(s) {
+          const domain = new URL(s.url).hostname;
+          const date = new Date(s.scanned_at).toLocaleDateString();
+          html += '<tr onclick="window.location.href=\'/report.html?id=' + s.id + '\'" style="cursor:pointer">';
+          html += '<td class="history-url"><a href="/report.html?id=' + s.id + '">' + domain + '</a></td>';
+          html += '<td><span class="score-pill" style="color:' + scoreColor(s.scores.overall) + '">' + s.scores.overall + '</span></td>';
+          html += '<td>' + s.scores.performance + '</td>';
+          html += '<td>' + s.scores.seo + '</td>';
+          html += '<td>' + s.scores.security + '</td>';
+          html += '<td>' + s.scores.accessibility + '</td>';
+          html += '<td style="color:var(--text-dim)">' + date + '</td>';
+          html += '</tr>';
+        });
+        html += '</tbody></table>';
+        document.getElementById('history-content').innerHTML = html;
+      } catch {
+        document.getElementById('history-content').innerHTML =
+          '<p class="history-empty">Failed to load. Please refresh.</p>';
+      }
+    }
+
+    function logout() {
+      localStorage.removeItem('wp_token');
+      localStorage.removeItem('wp_user');
+      window.location.href = '/';
+    }
+
+    loadDashboard();
+  </script>
+</body>
+</html>
