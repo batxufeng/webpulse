@@ -2,7 +2,7 @@ import { Hono } from 'hono';
 import { Env } from './checkers/types';
 import { corsMiddleware } from './middleware/cors';
 import { rateLimitMiddleware } from './middleware/rate-limit';
-import { optionalAuth, requireAuth } from './middleware/auth';
+import { optionalAuth, requireAuth, type AuthVars } from './middleware/auth';
 import scanRoute from './routes/scan';
 import reportRoute from './routes/report';
 import recentRoute from './routes/recent';
@@ -10,7 +10,7 @@ import authRoute from './routes/auth';
 import historyRoute from './routes/history';
 import stripeRoute from './routes/stripe';
 
-const app = new Hono<{ Bindings: Env }>();
+const app = new Hono<{ Bindings: Env; Variables: AuthVars }>();
 
 // CORS for API routes
 app.use('/api/*', corsMiddleware);
@@ -24,7 +24,10 @@ app.use('/api/scan', optionalAuth);
 // Rate limit on scan endpoint
 app.use('/api/scan', rateLimitMiddleware);
 
-// Auth routes (no auth required)
+// Auth required for /me - MUST be before app.route('/api/auth', authRoute)
+app.use('/api/auth/me', requireAuth);
+
+// Auth routes (no auth required for register/login)
 app.route('/api/auth', authRoute);
 
 // API routes
@@ -32,14 +35,12 @@ app.route('/api/scan', scanRoute);
 app.route('/api/report', reportRoute);
 app.route('/api/recent', recentRoute);
 
-// Protected routes
-app.use('/api/history/*', optionalAuth);
+// History route - apply optionalAuth directly
+app.use('/api/history/**', optionalAuth);
+app.use('/api/history', optionalAuth);
 app.route('/api/history', historyRoute);
 
-// Auth required for /me
-app.use('/api/auth/me', requireAuth);
-
-// Stripe routes
+// Stripe routes (require auth)
 app.use('/api/stripe/checkout', requireAuth);
 app.route('/api/stripe', stripeRoute);
 

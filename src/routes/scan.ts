@@ -1,5 +1,6 @@
 import { Hono } from 'hono';
 import { Env, ScanResult } from '../checkers/types';
+import { type AuthVars } from '../middleware/auth';
 import { validateUrl, hashUrl, hashIp } from '../utils/url';
 import { generateId } from '../utils/id';
 import { fetchPage } from '../utils/fetch-page';
@@ -16,7 +17,7 @@ const PLAN_LIMITS: Record<string, number> = {
   agency: 9999,
 };
 
-const scan = new Hono<{ Bindings: Env }>();
+const scan = new Hono<{ Bindings: Env; Variables: AuthVars }>();
 
 scan.post('/', async (c) => {
   const body = await c.req.json<{ url: string }>().catch(() => null);
@@ -52,8 +53,8 @@ scan.post('/', async (c) => {
   }
 
   // Check scan quota
-  const userId = c.req.header('x-user-id') || null;
-  const userPlan = c.req.header('x-user-plan') || 'free';
+  const userId = c.get('userId') || null;
+  const userPlan = c.get('userPlan') || 'free';
   const ip = c.req.header('cf-connecting-ip') || c.req.header('x-forwarded-for') || 'unknown';
   const ipH = await hashIp(ip);
   const month = new Date().toISOString().slice(0, 7);

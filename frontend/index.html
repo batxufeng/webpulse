@@ -70,19 +70,14 @@
   </nav>
 
   <main>
+    <!-- Hero + Scan Form -->
     <section class="hero">
       <h1>Find what's broken before<br>your visitors do.</h1>
-      <p class="hero-sub">One scan. Four dimensions. 30+ checks. Performance, SEO, Security, and Accessibility — scored and explained in seconds.</p>
+      <p class="hero-sub">One scan. Four dimensions. 30+ checks.</p>
 
       <form id="scan-form" class="scan-form">
         <div class="input-group">
-          <input
-            type="text"
-            id="url-input"
-            placeholder="https://example.com"
-            autocomplete="url"
-            required
-          >
+          <input type="text" id="url-input" placeholder="https://example.com" autocomplete="url" required>
           <button type="submit" id="scan-btn">
             <span class="btn-text">Get Free Report</span>
             <span class="btn-loading" hidden>Scanning...</span>
@@ -91,85 +86,114 @@
         <p id="error-msg" class="error-msg" hidden></p>
       </form>
 
-      <p class="hero-note">No signup needed. Results in under 10 seconds.</p>
-
-      <div class="badges">
-        <span class="badge">Performance</span>
-        <span class="badge">SEO</span>
-        <span class="badge">Security</span>
-        <span class="badge">Accessibility</span>
-      </div>
+      <p class="hero-note">No signup needed · Results in 10 seconds</p>
     </section>
 
-    <!-- Features: One Scan, Four Dimensions -->
+    <!-- Features Grid -->
     <section class="features">
       <h2>One scan. Four dimensions.</h2>
-      <p class="features-sub">Most tools check one thing. WebPulse checks everything — so you don't have to juggle four different dashboards.</p>
-      <div class="features-grid">
+      <div class="features-grid features-compact">
         <div class="feature-card">
           <div class="feature-icon">&#9889;</div>
           <h3>Performance</h3>
-          <p>Page load speed, resource sizes, render-blocking scripts, and Core Web Vitals indicators. Know exactly what's slowing you down.</p>
+          <p>Page load speed, render-blocking scripts, Core Web Vitals.</p>
         </div>
         <div class="feature-card">
           <div class="feature-icon">&#128269;</div>
           <h3>SEO</h3>
-          <p>Meta tags, heading structure, image alt text, robots directives, and canonical URLs. Fix issues before search engines penalize you.</p>
+          <p>Meta tags, headings, canonical URLs, robots directives.</p>
         </div>
         <div class="feature-card">
           <div class="feature-icon">&#128274;</div>
           <h3>Security</h3>
-          <p>HTTPS configuration, security headers (CSP, HSTS, X-Frame), mixed content, and exposed server info. Harden your site in minutes.</p>
+          <p>HTTPS, HSTS, CSP, security headers.</p>
         </div>
         <div class="feature-card">
           <div class="feature-icon">&#9855;</div>
           <h3>Accessibility</h3>
-          <p>Color contrast, ARIA attributes, form labels, alt text coverage, and heading hierarchy. Make your site usable for everyone.</p>
+          <p>Alt text, form labels, ARIA, color contrast.</p>
         </div>
       </div>
     </section>
 
+    <!-- How It Works - Compact -->
     <section class="how-it-works">
       <h2>How it works</h2>
-      <div class="steps">
-        <div class="step">
-          <div class="step-num">1</div>
-          <h3>Enter URL</h3>
-          <p>Paste any website address</p>
+      <div class="steps-compact">
+        <div class="step-compact">
+          <div class="step-num-compact">1</div>
+          <span>Enter URL</span>
         </div>
-        <div class="step">
-          <div class="step-num">2</div>
-          <h3>We analyze</h3>
-          <p>4 dimensions, 30+ checks</p>
+        <div class="step-arrow">→</div>
+        <div class="step-compact">
+          <div class="step-num-compact">2</div>
+          <span>We scan</span>
         </div>
-        <div class="step">
-          <div class="step-num">3</div>
-          <h3>Get insights</h3>
-          <p>Actionable recommendations</p>
+        <div class="step-arrow">→</div>
+        <div class="step-compact">
+          <div class="step-num-compact">3</div>
+          <span>Get report</span>
         </div>
       </div>
     </section>
 
-    <!-- CTA Banner -->
+    <!-- FAQ -->
+    <section class="faq">
+      <h2>FAQ</h2>
+      <div class="faq-compact">
+        <div class="faq-item-compact">
+          <h3>Is it free?</h3>
+          <p>Yes! 5 scans/month, no credit card needed.</p>
+        </div>
+        <div class="faq-item-compact">
+          <h3>How accurate?</h3>
+          <p>Real browsers on Cloudflare's edge (330+ locations).</p>
+        </div>
+        <div class="faq-item-compact">
+          <h3>Difference vs others?</h3>
+          <p>Most check 1 thing. We check 4 in one scan.</p>
+        </div>
+      </div>
+      <p class="faq-more"><a href="/pricing.html">See all FAQs →</a></p>
+    </section>
+
+    <!-- CTA -->
     <section class="cta-banner">
       <h2>Ready to diagnose your website?</h2>
-      <p>Free for up to 5 scans per month. Upgrade for unlimited scans, PDF exports, and scheduled monitoring.</p>
       <div class="cta-buttons">
         <a href="#scan-form" class="btn-primary" onclick="document.getElementById('url-input').focus(); return false;">Start Free Scan</a>
         <a href="/pricing.html" class="btn-secondary">View Plans</a>
       </div>
     </section>
-
-    <section class="recent-scans">
-      <h2>Recent Scans</h2>
-      <div id="recent-list" class="recent-list">
-        <p class="recent-empty">No scans yet. Be the first!</p>
-      </div>
-    </section>
   </main>
 
   <footer class="footer">
-    <p>&copy; 2026 WebPulse. Free website health scanner.</p>
+    <div class="footer-content">
+      <div class="footer-section">
+        <h4>WebPulse</h4>
+        <p>Free website health scanner. One scan. Four dimensions. 30+ checks.</p>
+      </div>
+      <div class="footer-section">
+        <h4>Product</h4>
+        <a href="/">Scan</a>
+        <a href="/pricing.html">Pricing</a>
+        <a href="/login.html">Log in</a>
+      </div>
+      <div class="footer-section">
+        <h4>Company</h4>
+        <a href="/about.html">About</a>
+        <a href="/contact.html">Contact</a>
+        <a href="https://twitter.com/webpulse" target="_blank">Twitter</a>
+      </div>
+      <div class="footer-section">
+        <h4>Legal</h4>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Service</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 WebPulse. Built on Cloudflare Workers.</p>
+    </div>
   </footer>
 
   <script src="/js/scan.js"></script>

@@ -1,8 +1,9 @@
 import { Hono } from 'hono';
 import { Env } from '../checkers/types';
+import { type AuthVars } from '../middleware/auth';
 import { hashPassword, createToken, generateUserId } from '../utils/auth';
 
-const auth = new Hono<{ Bindings: Env }>();
+const auth = new Hono<{ Bindings: Env; Variables: AuthVars }>();
 
 // POST /api/auth/register
 auth.post('/register', async (c) => {
@@ -71,8 +72,8 @@ auth.post('/login', async (c) => {
 
 // GET /api/auth/me - get current user info
 auth.get('/me', async (c) => {
-  // Auth is checked by middleware, userId is set in header
-  const userId = c.req.header('x-user-id');
+  // Auth is checked by middleware, userId is set in context
+  const userId = c.get('userId');
   if (!userId) {
     return c.json({ error: 'Not authenticated.' }, 401);
   }

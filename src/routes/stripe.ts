@@ -1,7 +1,8 @@
 import { Hono } from 'hono';
 import { Env } from '../checkers/types';
+import { type AuthVars } from '../middleware/auth';
 
-const stripe = new Hono<{ Bindings: Env }>();
+const stripe = new Hono<{ Bindings: Env; Variables: AuthVars }>();
 
 const PLAN_NAMES: Record<string, string> = {
   pro: 'WebPulse Pro',
@@ -11,8 +12,8 @@ const PLAN_NAMES: Record<string, string> = {
 
 // POST /api/stripe/checkout
 stripe.post('/checkout', async (c) => {
-  const userId = c.req.header('x-user-id');
-  const userEmail = c.req.header('x-user-email');
+  const userId = c.get('userId');
+  const userEmail = c.get('userEmail');
 
   if (!userId || !userEmail) {
     return c.json({ error: 'Please log in first.' }, 401);

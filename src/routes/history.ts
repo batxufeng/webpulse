@@ -1,12 +1,13 @@
 import { Hono } from 'hono';
 import { Env } from '../checkers/types';
+import { type AuthVars } from '../middleware/auth';
 import { getUserHistory, getUrlHistory } from '../db/queries';
 
-const history = new Hono<{ Bindings: Env }>();
+const history = new Hono<{ Bindings: Env; Variables: AuthVars }>();
 
 // GET /api/history - user's scan history (requires auth)
 history.get('/', async (c) => {
-  const userId = c.req.header('x-user-id');
+  const userId = c.get('userId');
   if (!userId) {
     return c.json({ error: 'Authentication required.' }, 401);
   }
@@ -17,12 +18,12 @@ history.get('/', async (c) => {
 
 // GET /api/history/compare?url=... - before/after comparison for a URL
 history.get('/compare', async (c) => {
-  const userId = c.req.header('x-user-id');
+  const userId = c.get('userId');
   if (!userId) {
     return c.json({ error: 'Authentication required. Sign up to track your scan history.' }, 401);
   }
 
-  const userPlan = c.req.header('x-user-plan') || 'free';
+  const userPlan = c.get('userPlan') || 'free';
   if (userPlan === 'free') {
     return c.json({
       error: 'upgrade_required',
